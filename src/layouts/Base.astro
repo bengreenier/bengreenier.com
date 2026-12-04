@@ -22,8 +22,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0b0d0b" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#fff4dc" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
@@ -33,23 +33,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
   </head>
   <body>
-    <canvas class="slab" aria-hidden="true"></canvas>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <nav aria-label="Primary">
         <ul class="nav">
           <li>
-            <a class="pebble pebble--quiet" href="/" data-energy aria-current={current === 'home' ? 'page' : undefined}>
-              Home
-            </a>
+            <a class="btn btn--quiet" href="/" aria-current={current === 'home' ? 'page' : undefined}>Home</a>
           </li>
           <li>
-            <a
-              class="pebble pebble--quiet"
-              href="/projects"
-              data-energy
-              aria-current={current === 'projects' ? 'page' : undefined}
-            >
+            <a class="btn btn--quiet" href="/projects" aria-current={current === 'projects' ? 'page' : undefined}>
               Projects
             </a>
           </li>
@@ -59,10 +51,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main id="main">
       <slot />
     </main>
-    <script>
-      import { startMarble } from '../scripts/marble';
-      const canvas = document.querySelector<HTMLCanvasElement>('canvas.slab');
-      if (canvas) startMarble(canvas);
-    </script>
   </body>
 </html>
