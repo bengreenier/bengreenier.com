@@ -7,25 +7,23 @@ import { links, person } from '../data/site';
 <Base current="home">
   <section class="hero" aria-labelledby="name">
     <h1 id="name" class="name">
-      <span>Ben</span>
-      <span>Greenier</span>
+      <span class="word word--ben">Ben</span>
+      <span class="word word--greenier">Greenier</span>
     </h1>
-    <div class="bio">
+    <div class="bio slab">
       <p class="lede">
         Hi, I’m Ben. I’m a senior software engineer at <strong>Gather</strong>, and I work on side projects in my spare
         time.
       </p>
-      <p>
-        Right now I’m having fun creating Cities: Skylines II mods.
-      </p>
+      <p>Right now I’m having fun creating Cities: Skylines II mods.</p>
     </div>
     <div class="actions">
-      <a class="pebble cta" href="/projects" data-energy>See what I’m building</a>
+      <a class="btn cta" href="/projects">See what I’m building</a>
       <ul class="social" aria-label={`${person.name} elsewhere`}>
         {
           links.map((link) => (
             <li>
-              <a class="pebble pebble--quiet" href={link.url} rel="me noopener" data-energy>
+              <a class="btn btn--quiet" href={link.url} rel="me noopener">
                 {link.label}
                 <Arrow />
               </a>
@@ -40,43 +38,49 @@ import { links, person } from '../data/site';
 <style>
   .hero {
     display: grid;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    padding-top: clamp(2rem, 8vh, 6rem);
-    min-height: calc(100dvh - 5rem);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    padding-top: clamp(2.5rem, 8vh, 6rem);
     align-content: start;
   }
 
   .name {
     margin: 0;
-    font-size: clamp(4.25rem, 26vw, 17rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    font-size: clamp(3.75rem, 18vw, 11rem);
     font-weight: 800;
-    font-stretch: 75%;
-    line-height: 0.8;
+    line-height: 0.85;
     letter-spacing: -0.04em;
-    color: var(--accent);
-    -webkit-text-stroke: var(--ink-outline);
-    paint-order: stroke fill;
   }
 
-  .name span {
-    display: block;
+  /* Each word is its own slab, set slightly askew. */
+  .word {
+    display: inline-block;
+    padding: 0.08em 0.16em 0.14em;
+    border: 4px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
   }
 
-  .name span + span {
-    margin-left: clamp(1rem, 9vw, 9rem);
-    color: var(--accent-hot);
+  .word--ben {
+    background: var(--yellow);
+    transform: rotate(-2deg);
+  }
+
+  .word--greenier {
+    background: var(--green);
+    transform: rotate(1.5deg);
+    margin-left: clamp(1rem, 8vw, 6rem);
   }
 
   .bio {
-    max-width: 38ch;
-    font-size: clamp(1.35rem, 2.6vw, 2.15rem);
-    line-height: 1.25;
+    max-width: 36ch;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+    line-height: 1.3;
     font-weight: 450;
     text-wrap: pretty;
-    /* Black knockout block: body copy never sits directly on the inks. */
-    background: var(--ground);
-    padding: clamp(0.9rem, 2.2vw, 1.5rem) clamp(1rem, 2.5vw, 1.75rem);
-    width: fit-content;
   }
 
   .bio p {
@@ -88,30 +92,31 @@ import { links, person } from '../data/site';
   }
 
   .bio .lede {
-    font-weight: 600;
-    color: var(--accent-ink);
+    font-weight: 650;
   }
 
   .bio strong {
     font-weight: 800;
-    color: var(--accent-hot);
+    background: var(--yellow);
+    padding: 0 0.15em;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem 1.25rem;
+    gap: 1.25rem 1.5rem;
   }
 
   .cta {
     font-size: clamp(1.15rem, 2vw, 1.5rem);
+    background: var(--orange);
   }
 
   .social {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 1rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -119,23 +124,24 @@ import { links, person } from '../data/site';
 
   @media (min-width: 64rem) {
     .hero {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: start;
     }
 
     .name {
-      grid-column: 1 / -1;
+      grid-row: span 2;
+      font-size: clamp(5rem, 8.5vw, 9rem);
+    }
+
+    .word--greenier {
+      margin-left: clamp(1rem, 3vw, 3rem);
     }
 
     .bio {
-      grid-column: 2;
-      grid-row: 2;
-      align-self: start;
+      margin-top: clamp(1rem, 4vw, 3rem);
     }
 
     .actions {
-      grid-column: 1;
-      grid-row: 2;
-      align-self: start;
       align-items: flex-start;
       flex-direction: column;
     }

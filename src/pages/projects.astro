@@ -7,16 +7,14 @@ const github = links.find((l) => l.label === 'GitHub');
 ---
 
 <Base current="projects" title="Projects" description="Side projects by Ben Greenier: real-time media, Rust, TypeScript and game mods.">
-  <h1 class="title">Things I’ve made</h1>
-  <p class="intro">
-    A handful of side projects I’m proud of. Every one is open source, so feel free to tinker.
-  </p>
+  <h1 class="title"><span>Things I’ve made</span></h1>
+  <p class="intro slab">A handful of side projects I’m proud of. Every one is open source, so feel free to tinker.</p>
 
   <ol class="index">
     {
       projects.map((p) => (
         <li>
-          <a class="project" href={p.url} data-energy data-tint={p.tint.join(',')} style={`--tint: rgb(${p.tint.map((c) => Math.round(c * 255)).join(' ')})`}>
+          <a class={`project slab lang-${p.stack[0] === 'Rust' ? 'rust' : p.stack[0] === 'C#' ? 'mod' : 'ts'}`} href={p.url}>
             <span class="project-name">
               {p.name}
               <Arrow />
@@ -24,7 +22,9 @@ const github = links.find((l) => l.label === 'GitHub');
             <span class="project-blurb">{p.blurb}</span>
             <span class="project-stack">
               <span class="visually-hidden">Built with </span>
-              {p.stack.join(' · ')}
+              {p.stack.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
             </span>
           </a>
         </li>
@@ -35,7 +35,7 @@ const github = links.find((l) => l.label === 'GitHub');
   {
     github && (
       <p class="more">
-        <a class="pebble" href={github.url} data-energy>
+        <a class="btn" href={github.url}>
           Everything else lives on GitHub
           <Arrow />
         </a>
@@ -46,27 +46,29 @@ const github = links.find((l) => l.label === 'GitHub');
 
 <style>
   .title {
-    margin: clamp(2rem, 6vh, 4.5rem) 0 0.4em;
-    font-size: clamp(3rem, 11vw, 9rem);
+    margin: clamp(2rem, 6vh, 4.5rem) 0 1.75rem;
+    font-size: clamp(2.75rem, 9vw, 7rem);
     font-weight: 800;
-    font-stretch: 75%;
-    line-height: 0.85;
+    line-height: 0.9;
     letter-spacing: -0.04em;
-    color: var(--accent-hot);
-    -webkit-text-stroke: var(--ink-outline);
-    paint-order: stroke fill;
+  }
+
+  .title span {
+    display: inline-block;
+    padding: 0.08em 0.18em 0.14em;
+    background: var(--blue);
+    border: 4px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
+    transform: rotate(-1.5deg);
   }
 
   .intro {
-    max-width: 40ch;
-    margin: 0 0 clamp(2rem, 6vw, 4rem);
-    font-size: clamp(1.2rem, 2vw, 1.6rem);
-    line-height: 1.3;
-    font-weight: 500;
-    /* Black knockout block: body copy never sits directly on the inks. */
-    background: var(--ground);
-    padding: clamp(0.9rem, 2.2vw, 1.5rem) clamp(1rem, 2.5vw, 1.75rem);
-    width: fit-content;
+    max-width: 44ch;
+    margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+    padding: 1rem 1.25rem;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    line-height: 1.35;
+    font-weight: 550;
   }
 
   .index {
@@ -74,113 +76,95 @@ const github = links.find((l) => l.label === 'GitHub');
     margin: 0;
     padding: 0;
     display: grid;
-    gap: clamp(0.5rem, 2vw, 1.25rem);
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  @media (min-width: 52rem) {
+    .index {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .project {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem 2.5rem;
-    padding: clamp(1rem, 2.5vw, 1.6rem) clamp(1rem, 3vw, 2.25rem);
+    --head: var(--blue);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     text-decoration: none;
-    color: var(--accent);
-    background: rgb(11 13 11 / 0.92);
-    box-shadow: inset 0 1px 0 rgb(240 83 58 / 0.45);
+    color: var(--ink);
     transition:
-      background-color 0.5s var(--ease-out),
-      transform 0.5s var(--ease-out);
+      transform var(--press),
+      box-shadow var(--press);
   }
 
-  .project:focus-visible {
-    background: var(--ground);
-    box-shadow: inset 0 0 0 2px var(--accent-hot);
-    transform: translateX(0.4rem);
+  .lang-rust {
+    --head: var(--orange);
+  }
+
+  .lang-mod {
+    --head: var(--green);
   }
 
   .project-name {
-    display: inline-flex;
+    display: flex;
     align-items: baseline;
-    gap: 0.25em;
-    font-size: clamp(2.1rem, 6.5vw, 5.25rem);
-    font-weight: 700;
-    font-stretch: 78%;
-    line-height: 0.95;
+    justify-content: space-between;
+    gap: 0.5em;
+    padding: 0.55em 0.7em 0.6em;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1;
     letter-spacing: -0.03em;
-    color: var(--accent);
     overflow-wrap: anywhere;
-    transition:
-      font-weight 0.5s var(--ease-out),
-      font-stretch 0.5s var(--ease-out),
-      color 0.3s var(--ease-out);
+    background: var(--head);
+    border-bottom: var(--border);
   }
 
   .project-name :global(svg) {
-    width: 0.4em;
-    height: 0.4em;
+    width: 0.6em;
+    height: 0.6em;
     flex: none;
-    opacity: 0.5;
-    transition:
-      opacity 0.3s var(--ease-out),
-      transform 0.5s var(--ease-out);
-  }
-
-  .project:focus-visible .project-name {
-    font-weight: 800;
-    font-stretch: 100%;
-    color: var(--accent-ink);
-  }
-
-  .project:focus-visible .project-name :global(svg) {
-    opacity: 1;
-    transform: translate(0.08em, -0.08em);
-  }
-
-  /* Hover highlighting only where there is a real hover (mouse or trackpad); on touch
-     screens it sticks after a tap and fights scrolling. Keyboard focus keeps it everywhere. */
-  @media (hover: hover) and (pointer: fine) {
-    .project:hover {
-      background: var(--ground);
-      box-shadow: inset 0 0 0 2px var(--accent-hot);
-      transform: translateX(0.4rem);
-    }
-
-    .project:hover .project-name {
-      font-weight: 800;
-      font-stretch: 100%;
-      color: var(--accent-ink);
-    }
-
-    .project:hover .project-name :global(svg) {
-      opacity: 1;
-      transform: translate(0.08em, -0.08em);
-    }
   }
 
   .project-blurb {
-    max-width: 62ch;
-    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    flex: 1;
+    padding: 1rem 1.1rem 0.75rem;
+    font-size: clamp(1.02rem, 1.3vw, 1.15rem);
     line-height: 1.45;
-    color: var(--accent-ink);
     text-wrap: pretty;
   }
 
   .project-stack {
-    font-size: 0.95rem;
-    font-weight: 650;
-    letter-spacing: 0.01em;
-    color: var(--tint, var(--jade));
-    filter: brightness(1.35) saturate(0.8);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0 1.1rem 1.1rem;
   }
 
-  @media (min-width: 64rem) {
-    .project {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      align-items: center;
-    }
+  .tag {
+    padding: 0.2em 0.55em;
+    font-size: 0.85rem;
+    font-weight: 750;
+    border: 2px solid var(--ink);
+    background: var(--cream);
+  }
 
-    .project-name {
-      grid-row: span 2;
+  .project:focus-visible {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* Cards press like keys where there's a real hover; touch only gets the tap press. */
+  @media (hover: hover) and (pointer: fine) {
+    .project:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 3px 3px 0 var(--ink);
     }
+  }
+
+  .project:active {
+    transform: translate(var(--shadow-size), var(--shadow-size));
+    box-shadow: 0 0 0 var(--ink);
   }
 
   .more {
